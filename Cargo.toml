@@ -1,0 +1,37 @@
+[package]
+name = "flydiff"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A lean native file, folder, and three-way comparison tool"
+license = "MIT"
+default-run = "flydiff"
+
+[dependencies]
+eframe = { version = "=0.33.3", default-features = false, features = ["default_fonts", "glow", "x11", "wayland", "accesskit"] }
+imara-diff = "=0.2.0"
+ropey = { version = "=1.6.1", default-features = false, features = ["simd"] }
+unicode-segmentation = "=1.13.3"
+rfd = "=0.16.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ignore = "=0.4.25"
+tempfile = "=3.23.0"
+blake3 = "=1.8.2"
+png = "=0.18.1"
+memchr = "=2.8.3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+panic = "abort"
+
+[[bin]]
+name = "flydiff"
+path = "src/main.rs"
+
+[[bin]]
+name = "perf"
+path = "src/bin/perf.rs"

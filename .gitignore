@@ -1,0 +1,33 @@
+# Rust build output and local dependency cache
+/target/
+/.cargo-home/
+
+# Generated packages, screenshots, and performance reports
+/artifacts/
+
+# Local environment files (keep example templates shareable)
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Editor state (keep shared VS Code project configuration)
+/.idea/
+/.vs/
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Temporary files, logs, and operating system metadata
+*.tmp
+*.temp
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
